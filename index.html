@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Untuk Kamu ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Caveat:wght@600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- TAMPILAN AMPLOP AWAL --- */
+        .envelope-wrapper {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #ff4d6d;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.35);
+            margin: 0 auto 25px;
+        }
+
+        /* Tutup Amplop (Segitiga Atas) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 115px solid #ff758f;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 4;
+        }
+
+        /* Lipatan Kiri, Kanan, Bawah Amplop */
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #ff5c77;
+            border-right: 150px solid #ff5c77;
+            border-bottom: 105px solid #ff4d6d;
+            border-top: 95px solid transparent;
+            border-radius: 0 0 15px 15px;
+            z-index: 3;
+        }
+
+        /* Kertas Intipan di Dalam Amplop */
+        .envelope-letter-preview {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 260px;
+            height: 170px;
+            background: #ffffff;
+            border-radius: 10px;
+            z-index: 2;
+            transition: transform 0.6s ease;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 25px;
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            color: #ff4d6d;
+        }
+
+        /* Segel Hati di Tengah Amplop */
+        .wax-seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: #fff0f3;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 5;
+            transition: opacity 0.4s ease;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Animasi Saat Amplop Dibuka */
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+        }
+
+        .envelope.open .envelope-letter-preview {
+            transform: translateY(-70px);
+        }
+
+        .btn-buka {
+            background: #ffffff;
+            color: #ff4d6d;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.25);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-buka:hover {
+            background: #ff4d6d;
+            color: #ffffff;
+        }
+
+        /* --- KARTU SURAT UTAMA --- */
+        .card {
+            background: #ffffff;
+            max-width: 450px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: popUp 0.6s ease;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.85) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .heart-icon {
+            font-size: 48px;
+            color: #ff4d6d;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            font-size: 23px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 14.5px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .handwriting {
+            font-family: 'Caveat', cursive;
+            font-size: 25px;
+            color: #ff4d6d;
+            margin-bottom: 22px;
+        }
+
+        /* Kontrol Lagu Mini */
+        .music-bar {
+            background: #fff0f3;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #c9184a;
+            border: 1px solid #ffccd5;
+        }
+
+        .btn-music-toggle {
+            background: none;
+            border: none;
+            color: #ff4d6d;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Tombol Interaktif */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 45px;
+        }
+
+        button.action-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        #btn-maaf {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #btn-maaf:hover {
+            background: #e01e37;
+            transform: scale(1.05);
+        }
+
+        #btn-engga {
+            background: #e9ecef;
+            color: #495057;
+            position: relative;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-wa {
+            display: inline-block;
+            margin-top: 15px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 25px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GANTI 'lagu.mp3' DENGAN NAMA FILE LAGU KAMU -->
+    <audio id="bg-music" loop>
+        <source src="lagu_ku.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TAHAP 1: TAMPILAN AMPLOP -->
+    <div id="amplop-container" class="envelope-wrapper" onclick="bukaAmplop()">
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-letter-preview">Untuk Kamu ❤️</div>
+            <div class="envelope-pocket"></div>
+            <div class="wax-seal">💌</div>
+        </div>
+        <button class="btn-buka">Buka Suratnya ✨</button>
+    </div>
+
+    <!-- TAHAP 2: ISI SURAT PERMINTAAN MAAF -->
+    <div id="surat-container" class="card hidden">
+        <div id="awal">
+            <div class="heart-icon">🥺❤️</div>
+            
+            <!-- Kontrol Jeda/Putar Lagu -->
+            <div>
+                <div class="music-bar">
+                    <span>🎵 Lagu diputar</span>
+                    <button class="btn-music-toggle" onclick="toggleMusic()" id="music-btn">[Jeda]</button>
+                </div>
+            </div>
+
+            <!-- GANTI NAMA PACARMU DI BAWAH INI -->
+            <h1>Maafin Aku Ya, Sayang...</h1>
+            
+            <!-- GANTI ISI PESAN MINTA MAAF DI BAWAH INI -->
+            <p>
+                Aku sadar banget aku salah dan udah bikin kamu kecewa. Nggak ada niat sedikit pun buat nyakitin hati kamu. 
+                Kamu itu berharga banget buat aku, dan rasanya nggak enak banget kalau kita lagi marahan kayak gini.
+            </p>
+            <div class="handwriting">"Boleh kita baikan lagi?"</div>
+
+            <!-- TOMBOL PILIHAN -->
+            <div class="btn-group">
+                <button id="btn-maaf" class="action-btn" onclick="dimaafkan()">Iya, Aku Maafin ❤️</button>
+                <button id="btn-engga" class="action-btn" onmouseover="kabur()" onclick="kabur()">Engga!</button>
+            </div>
+        </div>
+
+        <!-- TAHAP 3: TAMPILAN JIKA DIMAAFKAN -->
+        <div id="akhir" class="hidden">
+            <div class="heart-icon">🥰💖</div>
+            <h1>Makasih Ya Sayang!</h1>
+            <p>
+                Janji aku bakal belajar lebih baik lagi biar nggak ngulangin kesalahan yang sama. I love you so much!
+            </p>
+            <!-- GANTI NOMOR WA (AWALI DENGAN 62) & PESAN OTOMATIS -->
+            <a href="https://wa.me/6285836075770?text=Iya%20sayang%2C%20aku%20maafin%20kok%20%E2%9D%A4%EF%B8%8F" class="btn-wa" target="_blank">
+                Chat Aku Sekarang 💬
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById("bg-music");
+        const musicBtn = document.getElementById("music-btn");
+        let isPlaying = false;
+        let sudahDibuka = false;
+
+        // Fungsi saat amplop diklik
+        function bukaAmplop() {
+            if (sudahDibuka) return;
+            sudahDibuka = true;
+
+            // 1. Jalankan animasi amplop terbuka
+            const envelope = document.getElementById("envelope");
+            envelope.classList.add("open");
+
+            // 2. Langsung putar lagu saat amplop diklik
+            music.play().then(() => {
+                isPlaying = true;
+                musicBtn.innerText = "[Jeda]";
+            }).catch((err) => {
+                console.log("Autoplay dicegah browser:", err);
+            });
+
+            // 3. Tampilkan isi surat setelah animasi amplop selesai (800ms)
+            setTimeout(() => {
+                document.getElementById("amplop-container").classList.add("hidden");
+                document.getElementById("surat-container").classList.remove("hidden");
+            }, 850);
+        }
+
+        // Fungsi Jeda / Putar ulang lagu
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = "[Putar]";
+            } else {
+                music.play();
+                musicBtn.innerText = "[Jeda]";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Fungsi Tombol 'Engga' kabur
+        function kabur() {
+            const btnEngga = document.getElementById("btn-engga");
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 160 - 80;
+            btnEngga.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Fungsi Saat Tombol 'Iya, Aku Maafin' Diklik
+        function dimaafkan() {
+            document.getElementById("awal").classList.add("hidden");
+            document.getElementById("akhir").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>
